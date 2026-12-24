@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-sans), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-serif), "Merriweather", Georgia, serif;
+}
+
+:root {
+  --bg-canvas: #faf8f5;
+  --bg-paper: #f5f0e8;
+  --surface: #ffffff;
+  --border-warm: #e5ddd2;
+  --crimson: #7f1d1d;
+  --crimson-dark: #5c1212;
+  --crimson-light: #fef2f2;
+  --crimson-mid: #991b1b;
+  --gold: #b45309;
+  --gold-bright: #d97706;
+  --gold-soft: #fffbeb;
+  --ink: #1c1917;
+  --ink-muted: #57534e;
+  --ink-subtle: #78716c;
+}
+
+html,
+body {
+  background: var(--bg-canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+button:not(:disabled),
+label[for],
+label:has(input[type="file"]) {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Native <dialog> scroll containment & backdrop styling */
+dialog:modal {
+  overscroll-behavior: contain;
+  border: 1px solid var(--border-warm);
+  border-radius: 1rem;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgba(28, 25, 23, 0.25);
+  padding: 0;
+  max-width: min(92dvw, 42rem);
+  width: 100%;
+  margin: auto;
+}
+
+dialog::backdrop {
+  background: rgba(28, 25, 23, 0.55);
+  backdrop-filter: blur(2px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Smooth horizontal stepper scrollbar */
+.stepper-scroll {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #d6ccc0 transparent;
+  scroll-snap-type: inline proximity;
+}
+.stepper-scroll::-webkit-scrollbar {
+  height: 5px;
+}
+.stepper-scroll::-webkit-scrollbar-thumb {
+  background: #d6ccc0;
+  border-radius: 9999px;
+}
+.stepper-item {
+  scroll-snap-align: start;
+}
+
+/* Subtle crimson official paper header accent */
+.bg-paceño {
+  background: linear-gradient(135deg, #5c1212 0%, #7f1d1d 55%, #991b1b 100%);
+}
+.font-official {
+  font-family: var(--font-serif);
+}
